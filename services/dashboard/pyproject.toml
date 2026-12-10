@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trading-dashboard"
+version = "0.1.0"
+description = "Streamlit dashboard for backtests, live positions, explanations, and monitoring"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "httpx>=0.27.0",
+    "pandas>=2.2.0",
+    "pyarrow>=17.0.0",
+    "streamlit>=1.39.0",
+    "trading-common",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/dashboard"]

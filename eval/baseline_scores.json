@@ -1,0 +1,18 @@
+{
+  "dataset": "ci_subset_20",
+  "model": "claude-3-5-sonnet-20241022",
+  "prompt_version": "v1",
+  "max_allowed_drop": 0.05,
+  "schemas": {
+    "EarningsRelease": {
+      "overall_accuracy": 0.9667,
+      "schema_valid_rate": 1.0,
+      "tone_mae": 0.025
+    },
+    "NewsEvent": {
+      "overall_accuracy": 0.95,
+      "schema_valid_rate": 1.0,
+      "tone_mae": 0.03
+    }
+  }
+}

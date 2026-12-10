@@ -1,0 +1,22 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trading-ingestion"
+version = "0.1.0"
+description = "Market data ingestion service (Alpaca historical, daily, and live bars)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "apscheduler>=3.10.4",
+    "fastapi>=0.115.0",
+    "httpx>=0.27.0",
+    "pandas>=2.2.0",
+    "pyarrow>=17.0.0",
+    "trading-common",
+    "uvicorn[standard]>=0.31.0",
+    "websockets>=13.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ingestion"]

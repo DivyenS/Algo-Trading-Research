@@ -1,0 +1,157 @@
+name: trading-platform
+
+x-common-env: &common-env
+  env_file:
+    - path: ../.env
+      required: false
+  environment:
+    POSTGRES_HOST: db
+    POSTGRES_PORT: 5432
+    POSTGRES_DB: ${POSTGRES_DB:-trading}
+    POSTGRES_USER: ${POSTGRES_USER:-postgres}
+    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+    MLFLOW_TRACKING_URI: http://mlflow:5000
+    ALPACA_HIST_FEED: ${ALPACA_HIST_FEED:-sip}
+    ALPACA_LIVE_FEED: ${ALPACA_LIVE_FEED:-iex}
+    ENGINE_MODE: ${ENGINE_MODE:-backtest}
+    LOG_LEVEL: ${LOG_LEVEL:-INFO}
+
+services:
+  db:
+    image: timescale/timescaledb-ha:pg16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-trading}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      MLFLOW_DB: ${MLFLOW_DB:-mlflow}
+    volumes:
+      - pgdata:/home/postgres/pgdata/data
+      - ./db/init-mlflow-db.sh:/docker-entrypoint-initdb.d/01-init-mlflow-db.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER:-postgres} -d $${POSTGRES_DB:-trading}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+
+  mlflow:
+    build:
+      context: ./mlflow
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      MLFLOW_BACKEND_STORE_URI: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-change-me}@db:5432/${MLFLOW_DB:-mlflow}
+    volumes:
+      - mlflow_artifacts:/mlflow/artifacts
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+
+  ingestion:
+    <<: *common-env
+    build:
+      context: ..
+      dockerfile: services/ingestion/Dockerfile
+    restart: unless-stopped
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-trading}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      ALPACA_HIST_FEED: ${ALPACA_HIST_FEED:-sip}
+      ALPACA_LIVE_FEED: ${ALPACA_LIVE_FEED:-iex}
+      INGESTION_SCHEDULER_ENABLED: "true"
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    volumes:
+      - ../data:/app/data:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8001/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  engine:
+    <<: *common-env
+    build:
+      context: ..
+      dockerfile: services/engine/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  llm:
+    <<: *common-env
+    build:
+      context: ..
+      dockerfile: services/llm/Dockerfile
+    restart: unless-stopped
+    volumes:
+      - ../data:/app/data:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8002/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  dashboard:
+    <<: *common-env
+    build:
+      context: ..
+      dockerfile: services/dashboard/Dockerfile
+    restart: unless-stopped
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-trading}
+      DB_READONLY_PASSWORD: ${DB_READONLY_PASSWORD:-change-me-readonly}
+      ENGINE_URL: http://engine:8000
+      INGESTION_URL: http://ingestion:8001
+      LLM_URL: http://llm:8002
+      MLFLOW_URL: http://mlflow:5000
+      REPORTS_DIR: /app/reports
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    volumes:
+      - ../reports:/app/reports:ro
+    depends_on:
+      db:
+        condition: service_healthy
+      engine:
+        condition: service_healthy
+      llm:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+
+volumes:
+  pgdata:
+  mlflow_artifacts:

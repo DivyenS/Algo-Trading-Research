@@ -1,0 +1,78 @@
+# LLM Engine configuration
+# Model pricing, training knowledge cutoffs, ingestion rate limits, and prompt versions.
+
+default_models:
+  anthropic: "claude-3-5-sonnet-20241022"
+  openai: "gpt-4o-mini"
+  azure_openai: "gpt-4o-mini"
+  ollama: "qwen2.5:7b-instruct"
+
+# USD per 1,000,000 tokens (conservative list prices; local Ollama is $0)
+pricing_per_1m_tokens:
+  claude-3-5-sonnet-20241022:
+    input: 3.00
+    output: 15.00
+  claude-3-5-haiku-20241022:
+    input: 0.80
+    output: 4.00
+  claude-sonnet-4-20250514:
+    input: 3.00
+    output: 15.00
+  gpt-4o-mini:
+    input: 0.15
+    output: 0.60
+  gpt-4o:
+    input: 2.50
+    output: 10.00
+  gpt-4.1-mini:
+    input: 0.40
+    output: 1.60
+  qwen2.5:7b-instruct:
+    input: 0.00
+    output: 0.00
+  llama3.1:8b-instruct:
+    input: 0.00
+    output: 0.00
+  fin-extractor-distilled:
+    input: 0.00
+    output: 0.00
+  _default:
+    input: 3.00
+    output: 15.00
+
+# Knowledge cutoffs used in look-ahead audit (pre-cutoff vs post-cutoff reporting)
+training_cutoffs:
+  claude-3-5-sonnet-20241022: "2024-04-30"
+  claude-3-5-haiku-20241022: "2024-07-31"
+  claude-sonnet-4-20250514: "2025-03-31"
+  gpt-4o-mini: "2023-10-31"
+  gpt-4o: "2023-10-31"
+  gpt-4.1-mini: "2024-06-30"
+  qwen2.5:7b-instruct: "2024-09-30"
+  llama3.1:8b-instruct: "2023-12-31"
+  fin-extractor-distilled: "2024-09-30"
+  loughran_mcdonald_v1: "2011-01-01"
+  finbert_prosus_v1: "2019-06-30"
+  _default: "2024-04-30"
+
+prompt_versions:
+  EarningsRelease: "v1"
+  NewsEvent: "v1"
+  RiskFactorChangeSummary: "v1"
+  DecisionExplanation: "v1"
+
+ingestion:
+  sec_max_requests_per_sec: 8.0   # Strictly <= 10 req/s per SEC EDGAR fair access policy
+  alpaca_max_requests_per_min: 180
+  news_near_dup_cosine: 0.95      # deduplicate cosine > 0.95 within 24h
+  news_near_dup_hours: 24
+
+embeddings:
+  default_backend: "local_hashing"   # local_hashing | openai | azure_openai | ollama
+  local_model_name: "local_hashing_v1"
+  dim: 1536
+
+extraction:
+  max_tokens: 1024
+  max_document_chars: 18000
+  max_retries_on_validation_error: 1

@@ -1,0 +1,16 @@
+.git
+.venv
+.pytest_cache
+.mypy_cache
+.ruff_cache
+__pycache__
+*.py[cod]
+.env
+.env.*
+!.env.example
+mlruns
+mlartifacts
+reports/runs
+.cache
+*.dump
+*.sql.gz

@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trading-features"
+version = "0.1.0"
+description = "Standalone point-in-time-safe financial feature library"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=1.26.0",
+    "pandas>=2.2.0",
+    "tzdata>=2024.1; sys_platform == 'win32'",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/features"]

@@ -1,0 +1,16 @@
+# Risk controls and drawdown pause-switch thresholds
+
+exposure:
+  max_gross_exposure: 1.5
+  max_net_exposure: 1.0
+  max_symbol_weight: 0.10
+  max_sector_weight: 0.30
+
+drawdown_pause_switch:
+  halve_exposure_at: -0.10
+  pause_entries_at: -0.20
+
+pre_recommendation:
+  max_data_staleness_sessions: 1
+  max_price_deviation_from_last_close: 0.15
+  require_symbol_active: true

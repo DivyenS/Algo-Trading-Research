@@ -1,0 +1,163 @@
+# Per-company entity lists for Look-Ahead Anonymiser
+# Maps universe tickers to company names and flagship products/brands replaced with placeholders.
+
+companies:
+  AAPL:
+    names: ["Apple Inc.", "Apple"]
+    products: ["iPhone", "iPad", "MacBook", "Mac", "AirPods", "Apple Watch", "App Store", "iOS", "macOS", "Vision Pro", "Apple TV+", "Apple Music", "iCloud"]
+  MSFT:
+    names: ["Microsoft Corporation", "Microsoft Corp.", "Microsoft"]
+    products: ["Azure", "Windows", "Office 365", "Microsoft 365", "Copilot", "Xbox", "LinkedIn", "GitHub", "Teams", "Surface", "Bing", "Dynamics 365"]
+  NVDA:
+    names: ["NVIDIA Corporation", "Nvidia Corp.", "NVIDIA", "Nvidia"]
+    products: ["GeForce", "Hopper", "Blackwell", "Ada Lovelace", "CUDA", "H100", "H200", "B200", "GB200", "DGX", "TensorRT", "InfiniBand", "Omniverse", "Tegra"]
+  ORCL:
+    names: ["Oracle Corporation", "Oracle Corp.", "Oracle"]
+    products: ["Oracle Cloud Infrastructure", "OCI", "NetSuite", "Cerner", "Fusion Cloud", "Java", "MySQL"]
+  ADBE:
+    names: ["Adobe Inc.", "Adobe Systems", "Adobe"]
+    products: ["Creative Cloud", "Photoshop", "Acrobat", "Illustrator", "Firefly", "Document Cloud", "Experience Cloud"]
+  CRM:
+    names: ["Salesforce, Inc.", "Salesforce.com", "Salesforce"]
+    products: ["Sales Cloud", "Service Cloud", "Slack", "Tableau", "MuleSoft", "Einstein", "Agentforce"]
+  INTC:
+    names: ["Intel Corporation", "Intel Corp.", "Intel"]
+    products: ["Xeon", "Core Ultra", "Gaudi", "Mobileye", "Altera", "Intel Foundry"]
+  AMD:
+    names: ["Advanced Micro Devices, Inc.", "Advanced Micro Devices", "AMD"]
+    products: ["Ryzen", "EPYC", "Radeon", "Instinct", "MI300", "Xilinx", "ROCm"]
+  GOOGL:
+    names: ["Alphabet Inc.", "Alphabet", "Google LLC", "Google"]
+    products: ["YouTube", "Android", "Google Cloud", "Chrome", "Waymo", "DeepMind", "Gemini", "Pixel", "Search"]
+  META:
+    names: ["Meta Platforms, Inc.", "Meta Platforms", "Facebook, Inc.", "Facebook", "Meta"]
+    products: ["Instagram", "WhatsApp", "Messenger", "Threads", "Quest", "Reality Labs", "Llama", "Reels"]
+  NFLX:
+    names: ["Netflix, Inc.", "Netflix"]
+    products: ["Stranger Things", "Squid Game", "Netflix Games"]
+  DIS:
+    names: ["The Walt Disney Company", "Walt Disney", "Disney"]
+    products: ["Disney+", "ESPN", "Hulu", "Pixar", "Marvel", "Lucasfilm", "Disneyland"]
+  T:
+    names: ["AT&T Inc.", "AT&T"]
+    products: ["AT&T Fiber", "FirstNet", "Cricket Wireless"]
+  VZ:
+    names: ["Verizon Communications Inc.", "Verizon Communications", "Verizon"]
+    products: ["Verizon Fios", "Visible", "TracFone"]
+  AMZN:
+    names: ["Amazon.com, Inc.", "Amazon.com", "Amazon"]
+    products: ["AWS", "Amazon Web Services", "Prime", "Prime Video", "Kindle", "Alexa", "Whole Foods", "Kuiper"]
+  TSLA:
+    names: ["Tesla, Inc.", "Tesla Motors", "Tesla"]
+    products: ["Model 3", "Model Y", "Model S", "Model X", "Cybertruck", "Megapack", "Powerwall", "Full Self-Driving", "Autopilot", "Optimus", "Supercharger"]
+  HD:
+    names: ["The Home Depot, Inc.", "Home Depot"]
+    products: ["Husky", "Ryobi", "HD Supply"]
+  LOW:
+    names: ["Lowe's Companies, Inc.", "Lowe's"]
+    products: ["Kobalt", "Craftsman"]
+  MCD:
+    names: ["McDonald's Corporation", "McDonald's"]
+    products: ["Big Mac", "McNuggets", "McCafe", "Happy Meal"]
+  NKE:
+    names: ["NIKE, Inc.", "Nike, Inc.", "Nike"]
+    products: ["Air Jordan", "Jordan Brand", "Air Max", "Converse", "SNKRS"]
+  PG:
+    names: ["The Procter & Gamble Company", "Procter & Gamble", "P&G"]
+    products: ["Tide", "Pampers", "Gillette", "Bounty", "Crest", "Olay", "Febreze"]
+  KO:
+    names: ["The Coca-Cola Company", "Coca-Cola"]
+    products: ["Coke", "Sprite", "Fanta", "Minute Maid", "Powerade", "Dasani", "Fairlife"]
+  PEP:
+    names: ["PepsiCo, Inc.", "PepsiCo", "Pepsi"]
+    products: ["Frito-Lay", "Gatorade", "Doritos", "Lay's", "Quaker Oats", "Tropicana", "SodaStream"]
+  WMT:
+    names: ["Walmart Inc.", "Wal-Mart", "Walmart"]
+    products: ["Sam's Club", "Walmart+", "Walmart Connect"]
+  COST:
+    names: ["Costco Wholesale Corporation", "Costco Wholesale", "Costco"]
+    products: ["Kirkland Signature"]
+  JPM:
+    names: ["JPMorgan Chase & Co.", "JPMorgan Chase", "JPMorgan", "J.P. Morgan"]
+    products: ["Chase", "Sapphire"]
+  BAC:
+    names: ["Bank of America Corporation", "Bank of America"]
+    products: ["Merrill Lynch", "Merrill", "Erica"]
+  GS:
+    names: ["The Goldman Sachs Group, Inc.", "Goldman Sachs"]
+    products: ["Marcus", "Marquee"]
+  MS:
+    names: ["Morgan Stanley"]
+    products: ["E*TRADE", "Eaton Vance", "Parametric"]
+  V:
+    names: ["Visa Inc.", "Visa"]
+    products: ["Visa Direct", "CyberSource"]
+  MA:
+    names: ["Mastercard Incorporated", "Mastercard"]
+    products: ["Mastercard Send"]
+  JNJ:
+    names: ["Johnson & Johnson"]
+    products: ["Stelara", "Darzalex", "Tremfya", "MedTech", "Abiomed"]
+  UNH:
+    names: ["UnitedHealth Group Incorporated", "UnitedHealth Group", "UnitedHealth"]
+    products: ["Optum", "OptumRx", "UnitedHealthcare"]
+  PFE:
+    names: ["Pfizer Inc.", "Pfizer"]
+    products: ["Comirnaty", "Paxlovid", "Eliquis", "Prevnar", "Seagen"]
+  MRK:
+    names: ["Merck & Co., Inc.", "Merck & Co.", "Merck"]
+    products: ["Keytruda", "Gardasil", "Winrevair"]
+  ABBV:
+    names: ["AbbVie Inc.", "AbbVie"]
+    products: ["Humira", "Skyrizi", "Rinvoq", "Botox", "Allergan"]
+  LLY:
+    names: ["Eli Lilly and Company", "Eli Lilly", "Lilly"]
+    products: ["Mounjaro", "Zepbound", "Trulicity", "Verzenio", "Kisunla"]
+  XOM:
+    names: ["Exxon Mobil Corporation", "ExxonMobil", "Exxon"]
+    products: ["Pioneer Natural Resources", "Mobil 1"]
+  CVX:
+    names: ["Chevron Corporation", "Chevron"]
+    products: ["Texaco", "Hess", "Tengiz"]
+  COP:
+    names: ["ConocoPhillips"]
+    products: ["Willow", "Marathon Oil"]
+  CAT:
+    names: ["Caterpillar Inc.", "Caterpillar"]
+    products: ["Solar Turbines", "Cat Financial"]
+  BA:
+    names: ["The Boeing Company", "Boeing"]
+    products: ["737 MAX", "787 Dreamliner", "777X", "Starliner"]
+  GE:
+    names: ["GE Aerospace", "General Electric Company", "General Electric"]
+    products: ["LEAP", "GEnx", "GE9X"]
+  HON:
+    names: ["Honeywell International Inc.", "Honeywell"]
+    products: ["Quantinuum", "Forge"]
+  UPS:
+    names: ["United Parcel Service, Inc.", "United Parcel Service", "UPS"]
+    products: ["UPS Supply Chain"]
+  FDX:
+    names: ["FedEx Corporation", "FedEx"]
+    products: ["FedEx Express", "FedEx Ground", "FedEx Freight"]
+  LIN:
+    names: ["Linde plc", "Linde"]
+    products: ["Praxair"]
+  APD:
+    names: ["Air Products and Chemicals, Inc.", "Air Products"]
+    products: ["NEOM"]
+  NEE:
+    names: ["NextEra Energy, Inc.", "NextEra Energy"]
+    products: ["Florida Power & Light", "FPL", "NextEra Energy Resources"]
+  DUK:
+    names: ["Duke Energy Corporation", "Duke Energy"]
+    products: ["Duke Energy Carolinas", "Piedmont Natural Gas"]
+  SO:
+    names: ["The Southern Company", "Southern Company"]
+    products: ["Georgia Power", "Alabama Power", "Vogtle"]
+  AMT:
+    names: ["American Tower Corporation", "American Tower"]
+    products: ["CoreSite"]
+  PLD:
+    names: ["Prologis, Inc.", "Prologis"]
+    products: ["Prologis Essentials"]

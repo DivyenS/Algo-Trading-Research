@@ -1,0 +1,35 @@
+# Transaction cost model parameters
+# Do NOT weaken these assumptions to improve backtest metrics (no-weakening rule).
+
+# Broker profile used for cost assumptions:
+# - Broker: Trading 212 (GBP account, Invest/ISA)
+# - Commission: £0 (no separate brokerage commission)
+# - FX conversion fee: 0.15% (15 bps) on every US trade, applied on BOTH buy and sell
+# - Fractional shares: YES, sized in fractional shares rounded to 0.0001 share
+broker:
+  name: trading_212
+  account_currency: GBP
+  account_type: invest_isa
+  commission_gbp: 0.0
+  fx_fee_bps_per_side: 15.0  # 0.15% applied on BOTH buy and sell for USD-denominated US stocks
+  fractional_shares: true
+  share_precision: 0.0001
+
+commission_bps: 0.0
+
+half_spread_bps:
+  spy_qqq: 1.0
+  spy_qqq_symbols:
+    - SPY
+    - QQQ
+  etf_and_megacap: 2.0
+  megacap_threshold_usd: 200000000000  # $200bn market cap
+  default: 5.0
+
+slippage:
+  # slippage_bps = base_bps + impact_bps_per_adv_frac * (order_notional / ADV20_notional)
+  base_bps: 1.0
+  impact_bps_per_adv_frac: 10.0
+
+short_borrow_annual_rate: 0.005  # 0.5% per year on short notional, charged daily
+intraday_half_spread_multiplier: 2.0

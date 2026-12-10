@@ -1,0 +1,476 @@
+{
+  "model": "claude-3-5-sonnet-20241022",
+  "prompt_version": "v1",
+  "entries": [
+    {
+      "id": "earn_01",
+      "schema_name": "EarningsRelease",
+      "text_hash": "d44256119e73745cd10c83bce1571147cd82211e5c77ae50aa495dc1f1903561",
+      "input_tokens": 320,
+      "output_tokens": 145,
+      "cost_usd": 0.003135,
+      "latency_ms": 620,
+      "response": {
+        "guidance_direction": "raised",
+        "revenue_vs_prior_guidance": "above",
+        "eps_vs_prior_guidance": "above",
+        "tone": 0.65,
+        "key_drivers": [
+          "Core operating trend cited in release"
+        ],
+        "key_risks": [
+          "Macro or execution headwinds noted"
+        ],
+        "summary": "Summary extracted from quarterly earnings release.",
+        "confidence": 0.88,
+        "evidence": [
+          {
+            "field": "guidance_direction",
+            "quote": "Apple Inc. reported Q2 FY2024 revenue of $90.8 billion, above prior guidance, and diluted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "earn_02",
+      "schema_name": "EarningsRelease",
+      "text_hash": "d1768dee22bdfe1b0c0337e79bc7e474d163339bddffc6107975de63af0eb07b",
+      "input_tokens": 320,
+      "output_tokens": 145,
+      "cost_usd": 0.003135,
+      "latency_ms": 620,
+      "response": {
+        "guidance_direction": "raised",
+        "revenue_vs_prior_guidance": "above",
+        "eps_vs_prior_guidance": "above",
+        "tone": 0.72,
+        "key_drivers": [
+          "Core operating trend cited in release"
+        ],
+        "key_risks": [
+          "Macro or execution headwinds noted"
+        ],
+        "summary": "Summary extracted from quarterly earnings release.",
+        "confidence": 0.88,
+        "evidence": [
+          {
+            "field": "guidance_direction",
+            "quote": "Microsoft Corporation delivered Q3 FY2024 revenue of $61.9 billion, above guidance, with Azure cloud"
+          }
+        ]
+      }
+    },
+    {
+      "id": "earn_03",
+      "schema_name": "EarningsRelease",
+      "text_hash": "9d288be69b65f66d2d27b59cdc0b5adbe0b50095188a3c7674ae52919a4309cb",
+      "input_tokens": 320,
+      "output_tokens": 145,
+      "cost_usd": 0.003135,
+      "latency_ms": 620,
+      "response": {
+        "guidance_direction": "lowered",
+        "revenue_vs_prior_guidance": "below",
+        "eps_vs_prior_guidance": "below",
+        "tone": -0.82,
+        "key_drivers": [
+          "Core operating trend cited in release"
+        ],
+        "key_risks": [
+          "Macro or execution headwinds noted"
+        ],
+        "summary": "Summary extracted from quarterly earnings release.",
+        "confidence": 0.88,
+        "evidence": [
+          {
+            "field": "guidance_direction",
+            "quote": "Intel Corporation posted Q2 2024 revenue of $12.8 billion, below prior guidance, and non-GAAP"
+          }
+        ]
+      }
+    },
+    {
+      "id": "earn_04",
+      "schema_name": "EarningsRelease",
+      "text_hash": "2d2fa09899a2cee6c1bd7a6066e880c4103ad52c64d4bab9417c1ce93b123f2f",
+      "input_tokens": 320,
+      "output_tokens": 145,
+      "cost_usd": 0.003135,
+      "latency_ms": 620,
+      "response": {
+        "guidance_direction": "maintained",
+        "revenue_vs_prior_guidance": "above",
+        "eps_vs_prior_guidance": "above",
+        "tone": 0.28,
+        "key_drivers": [
+          "Core operating trend cited in release"
+        ],
+        "key_risks": [
+          "Macro or execution headwinds noted"
+        ],
+        "summary": "Summary extracted from quarterly earnings release.",
+        "confidence": 0.88,
+        "evidence": [
+          {
+            "field": "guidance_direction",
+            "quote": "Johnson & Johnson reported second-quarter sales of $22.4 billion, in line with prior guidance,"
+          }
+        ]
+      }
+    },
+    {
+      "id": "earn_05",
+      "schema_name": "EarningsRelease",
+      "text_hash": "622fd11b1c38f770d2d88c07684d5e2fb57513961b5702a46ac84ab11d51bc52",
+      "input_tokens": 320,
+      "output_tokens": 145,
+      "cost_usd": 0.003135,
+      "latency_ms": 620,
+      "response": {
+        "guidance_direction": "withdrawn",
+        "revenue_vs_prior_guidance": "below",
+        "eps_vs_prior_guidance": "below",
+        "tone": -0.78,
+        "key_drivers": [
+          "Core operating trend cited in release"
+        ],
+        "key_risks": [
+          "Macro or execution headwinds noted"
+        ],
+        "summary": "Summary extracted from quarterly earnings release.",
+        "confidence": 0.88,
+        "evidence": [
+          {
+            "field": "guidance_direction",
+            "quote": "The Boeing Company recorded first-quarter revenue of $16.6 billion, below expectations, and a core"
+          }
+        ]
+      }
+    },
+    {
+      "id": "earn_06",
+      "schema_name": "EarningsRelease",
+      "text_hash": "c1e584b1d96a601ea0c2a2094088568ef148b0746efc207d11aaead087f17f22",
+      "input_tokens": 320,
+      "output_tokens": 145,
+      "cost_usd": 0.003135,
+      "latency_ms": 620,
+      "response": {
+        "guidance_direction": "raised",
+        "revenue_vs_prior_guidance": "above",
+        "eps_vs_prior_guidance": "above",
+        "tone": 0.85,
+        "key_drivers": [
+          "Core operating trend cited in release"
+        ],
+        "key_risks": [
+          "Macro or execution headwinds noted"
+        ],
+        "summary": "Summary extracted from quarterly earnings release.",
+        "confidence": 0.88,
+        "evidence": [
+          {
+            "field": "guidance_direction",
+            "quote": "NVIDIA Corporation announced Q1 FY2025 revenue of $26.0 billion, well above prior guidance, and"
+          }
+        ]
+      }
+    },
+    {
+      "id": "earn_07",
+      "schema_name": "EarningsRelease",
+      "text_hash": "b806ec5ee09b95baec8138ddfa50c5e0be4c7283414364cc7d844f15510fdb73",
+      "input_tokens": 320,
+      "output_tokens": 145,
+      "cost_usd": 0.003135,
+      "latency_ms": 620,
+      "response": {
+        "guidance_direction": "lowered",
+        "revenue_vs_prior_guidance": "below",
+        "eps_vs_prior_guidance": "in_line",
+        "tone": -0.58,
+        "key_drivers": [
+          "Core operating trend cited in release"
+        ],
+        "key_risks": [
+          "Macro or execution headwinds noted"
+        ],
+        "summary": "Summary extracted from quarterly earnings release.",
+        "confidence": 0.88,
+        "evidence": [
+          {
+            "field": "guidance_direction",
+            "quote": "Nike, Inc. reported fiscal Q4 revenue of $12.6 billion, below prior guidance, while diluted"
+          }
+        ]
+      }
+    },
+    {
+      "id": "earn_08",
+      "schema_name": "EarningsRelease",
+      "text_hash": "51e5c7a51d0bac23e3749dca990dc750d022a24c8bf136f5456cff41a85178e2",
+      "input_tokens": 320,
+      "output_tokens": 145,
+      "cost_usd": 0.003135,
+      "latency_ms": 620,
+      "response": {
+        "guidance_direction": "none",
+        "revenue_vs_prior_guidance": "n/a",
+        "eps_vs_prior_guidance": "n/a",
+        "tone": 0.15,
+        "key_drivers": [
+          "Core operating trend cited in release"
+        ],
+        "key_risks": [
+          "Macro or execution headwinds noted"
+        ],
+        "summary": "Summary extracted from quarterly earnings release.",
+        "confidence": 0.88,
+        "evidence": [
+          {
+            "field": "guidance_direction",
+            "quote": "JPMorgan Chase & Co. delivered Q2 net revenue of $50.2 billion and diluted EPS"
+          }
+        ]
+      }
+    },
+    {
+      "id": "earn_09",
+      "schema_name": "EarningsRelease",
+      "text_hash": "5236277877b7c30ca3adb81a80d272d4ce860ae00c6caf7d47e08e55cf88bc19",
+      "input_tokens": 320,
+      "output_tokens": 145,
+      "cost_usd": 0.003135,
+      "latency_ms": 620,
+      "response": {
+        "guidance_direction": "raised",
+        "revenue_vs_prior_guidance": "above",
+        "eps_vs_prior_guidance": "above",
+        "tone": 0.58,
+        "key_drivers": [
+          "Core operating trend cited in release"
+        ],
+        "key_risks": [
+          "Macro or execution headwinds noted"
+        ],
+        "summary": "Summary extracted from quarterly earnings release.",
+        "confidence": 0.88,
+        "evidence": [
+          {
+            "field": "guidance_direction",
+            "quote": "The Coca-Cola Company reported Q2 net revenues of $12.4 billion, above prior guidance, and"
+          }
+        ]
+      }
+    },
+    {
+      "id": "earn_10",
+      "schema_name": "EarningsRelease",
+      "text_hash": "822fb66322dc7fd902112dd7e5b641d9a4aec6826798037010ce7a564706eba8",
+      "input_tokens": 320,
+      "output_tokens": 145,
+      "cost_usd": 0.003135,
+      "latency_ms": 620,
+      "response": {
+        "guidance_direction": "lowered",
+        "revenue_vs_prior_guidance": "below",
+        "eps_vs_prior_guidance": "below",
+        "tone": -0.6,
+        "key_drivers": [
+          "Core operating trend cited in release"
+        ],
+        "key_risks": [
+          "Macro or execution headwinds noted"
+        ],
+        "summary": "Summary extracted from quarterly earnings release.",
+        "confidence": 0.88,
+        "evidence": [
+          {
+            "field": "guidance_direction",
+            "quote": "United Parcel Service, Inc. posted Q2 consolidated revenue of $21.8 billion, below prior guidance,"
+          }
+        ]
+      }
+    },
+    {
+      "id": "news_01",
+      "schema_name": "NewsEvent",
+      "text_hash": "2479320771f0889ef5d49424f43eacf1c89b2d011f7e4e0c108d518d3d0709ac",
+      "input_tokens": 210,
+      "output_tokens": 65,
+      "cost_usd": 0.001605,
+      "latency_ms": 410,
+      "response": {
+        "event_type": "product",
+        "sentiment": 0.75,
+        "is_new_information": true,
+        "companies": [
+          "NVDA"
+        ],
+        "confidence": 0.86
+      }
+    },
+    {
+      "id": "news_02",
+      "schema_name": "NewsEvent",
+      "text_hash": "47042657359363c69a117ae4f2da482df4eb9d5a74fa1c79e860e9aaba237058",
+      "input_tokens": 210,
+      "output_tokens": 65,
+      "cost_usd": 0.001605,
+      "latency_ms": 410,
+      "response": {
+        "event_type": "legal",
+        "sentiment": -0.78,
+        "is_new_information": true,
+        "companies": [
+          "GOOGL"
+        ],
+        "confidence": 0.86
+      }
+    },
+    {
+      "id": "news_03",
+      "schema_name": "NewsEvent",
+      "text_hash": "04f808a89d2a14bcd4ecbb079f7207bfdf42ab22c84a14d44ba6785a32dd43cf",
+      "input_tokens": 210,
+      "output_tokens": 65,
+      "cost_usd": 0.001605,
+      "latency_ms": 410,
+      "response": {
+        "event_type": "regulatory",
+        "sentiment": 0.8,
+        "is_new_information": true,
+        "companies": [
+          "LLY"
+        ],
+        "confidence": 0.86
+      }
+    },
+    {
+      "id": "news_04",
+      "schema_name": "NewsEvent",
+      "text_hash": "97c51e7f804be666bc242d3ae1cd79d8014ec85701689cc008ca22a8895e42bc",
+      "input_tokens": 210,
+      "output_tokens": 65,
+      "cost_usd": 0.001605,
+      "latency_ms": 410,
+      "response": {
+        "event_type": "m_and_a",
+        "sentiment": 0.35,
+        "is_new_information": true,
+        "companies": [
+          "COP"
+        ],
+        "confidence": 0.86
+      }
+    },
+    {
+      "id": "news_05",
+      "schema_name": "NewsEvent",
+      "text_hash": "94d4e104324a702b34933a7c7b9059cc88fdb803b8eb9a2f8a691d4c70d5dd46",
+      "input_tokens": 210,
+      "output_tokens": 65,
+      "cost_usd": 0.001605,
+      "latency_ms": 410,
+      "response": {
+        "event_type": "management",
+        "sentiment": 0.25,
+        "is_new_information": true,
+        "companies": [
+          "NKE"
+        ],
+        "confidence": 0.86
+      }
+    },
+    {
+      "id": "news_06",
+      "schema_name": "NewsEvent",
+      "text_hash": "2436ff5bbb028806504253ec003f03a81dee2274875d790a587d7e6c35638c3d",
+      "input_tokens": 210,
+      "output_tokens": 65,
+      "cost_usd": 0.001605,
+      "latency_ms": 410,
+      "response": {
+        "event_type": "analyst_rating",
+        "sentiment": -0.55,
+        "is_new_information": true,
+        "companies": [
+          "AAPL"
+        ],
+        "confidence": 0.86
+      }
+    },
+    {
+      "id": "news_07",
+      "schema_name": "NewsEvent",
+      "text_hash": "2908ac2184095243a8d8b91e7ba506e4eb5f303c69c6a2bdf7bdffbb4af81584",
+      "input_tokens": 210,
+      "output_tokens": 65,
+      "cost_usd": 0.001605,
+      "latency_ms": 410,
+      "response": {
+        "event_type": "guidance",
+        "sentiment": 0.72,
+        "is_new_information": true,
+        "companies": [
+          "AMD"
+        ],
+        "confidence": 0.86
+      }
+    },
+    {
+      "id": "news_08",
+      "schema_name": "NewsEvent",
+      "text_hash": "53a8a15900e33efca21a4b7d2f5db3e83e09355766b1cc6ac3c8af35fa266b9f",
+      "input_tokens": 210,
+      "output_tokens": 65,
+      "cost_usd": 0.001605,
+      "latency_ms": 410,
+      "response": {
+        "event_type": "macro",
+        "sentiment": 0.4,
+        "is_new_information": true,
+        "companies": [
+          "SPY"
+        ],
+        "confidence": 0.86
+      }
+    },
+    {
+      "id": "news_09",
+      "schema_name": "NewsEvent",
+      "text_hash": "5fb4f8334b95e0f89666298a4d8ebea6150c1b1139325761f130e2658aca508e",
+      "input_tokens": 210,
+      "output_tokens": 65,
+      "cost_usd": 0.001605,
+      "latency_ms": 410,
+      "response": {
+        "event_type": "earnings",
+        "sentiment": -0.15,
+        "is_new_information": false,
+        "companies": [
+          "TSLA"
+        ],
+        "confidence": 0.86
+      }
+    },
+    {
+      "id": "news_10",
+      "schema_name": "NewsEvent",
+      "text_hash": "85756536a349d05429209f9db7eddda4c86db9d1008194c5937d2d87f04022c0",
+      "input_tokens": 210,
+      "output_tokens": 65,
+      "cost_usd": 0.001605,
+      "latency_ms": 410,
+      "response": {
+        "event_type": "earnings",
+        "sentiment": 0.65,
+        "is_new_information": true,
+        "companies": [
+          "WMT"
+        ],
+        "confidence": 0.86
+      }
+    }
+  ]
+}

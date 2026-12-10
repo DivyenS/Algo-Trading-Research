@@ -1,0 +1,125 @@
+[project]
+name = "trading-platform"
+version = "0.1.0"
+description = "Containerised research and daily trade-recommendation platform with ML, meta-labelling, and LLM signal engine"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = []
+
+[tool.uv]
+package = false
+link-mode = "copy"
+
+[tool.uv.workspace]
+members = [
+    "packages/common",
+    "packages/features",
+    "services/ingestion",
+    "services/engine",
+    "services/llm",
+    "services/dashboard",
+]
+
+[tool.uv.sources]
+trading-common = { workspace = true }
+trading-features = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "mypy>=1.11.0",
+    "pandas-stubs>=2.2.0",
+    "pre-commit>=3.8.0",
+    "pytest>=8.3.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=5.0.0",
+    "ruff>=0.6.0",
+    "types-PyYAML>=6.0.12",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = ["*.md"]
+src = [
+    "packages/common/src",
+    "packages/features/src",
+    "services/ingestion/src",
+    "services/engine/src",
+    "services/llm/src",
+    "services/dashboard/src",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "UP",  # pyupgrade
+    "SIM", # flake8-simplify
+    "RUF", # ruff-specific
+]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["S101"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+
+[tool.mypy]
+python_version = "3.12"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+no_implicit_optional = true
+check_untyped_defs = true
+explicit_package_bases = true
+mypy_path = [
+    "packages/common/src",
+    "packages/features/src",
+    "services/ingestion/src",
+    "services/engine/src",
+    "services/llm/src",
+    "services/dashboard/src",
+]
+
+[[tool.mypy.overrides]]
+module = [
+    "apscheduler.*",
+    "exchange_calendars.*",
+    "lightgbm.*",
+    "matplotlib.*",
+    "mlflow.*",
+    "onnxruntime.*",
+    "pyarrow.*",
+    "scipy.*",
+    "sklearn.*",
+    "statsmodels.*",
+    "streamlit.*",
+    "torch.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+minversion = "8.0"
+addopts = "-ra --strict-markers --import-mode=importlib"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = [
+    "tests",
+    "packages/common/tests",
+    "packages/features/tests",
+    "services/ingestion/tests",
+    "services/engine/tests",
+    "services/llm/tests",
+    "services/dashboard/tests",
+]
+markers = [
+    "unit: fast unit tests with no external services",
+    "integration: tests requiring Postgres/TimescaleDB via Docker",
+    "slow: long-running tests",
+    "llm: tests that call a live LLM API (skipped in CI unless cached)",
+]

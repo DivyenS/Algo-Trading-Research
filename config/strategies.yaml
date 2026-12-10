@@ -1,0 +1,140 @@
+# Per-strategy parameters
+# Frozen before hold-out evaluation.
+
+trend_ma_adx:
+  version: "1.0"
+  timeframe: "1Day"
+  fast_sma: 50
+  slow_sma: 200
+  adx_period: 14
+  adx_threshold: 25.0
+  allow_short: false
+  sizing:
+    method: vol_target
+    target_ann_vol: 0.10
+
+xs_momentum:
+  version: "1.0"
+  timeframe: "1Day"
+  lookback_days: 252
+  skip_recent_days: 21
+  # Core 53-stock universe: top 20% (~10-11 stocks) to avoid over-concentration.
+  # Follow-up: rerun on point-in-time S&P 500 (hanshof/sp500_constituents) with top 10%.
+  top_quantile: 0.20
+  allow_short: false
+  rebalance: month_end
+  trade_etfs: false
+
+bb_rsi2_meanrev:
+  version: "1.0"
+  timeframe: "1Day"
+  bb_window: 20
+  bb_std: 2.0
+  rsi_period: 2
+  rsi_entry_max: 10.0
+  rsi_exit_min: 70.0
+  trend_sma: 200
+  max_holding_days: 5
+  stop_atr_mult: 3.0
+  atr_period: 14
+
+donchian_turtle:
+  version: "1.0"
+  timeframe: "1Day"
+  entry_window: 20
+  exit_window: 10
+  atr_period: 20
+  stop_atr_mult: 2.0
+  allow_short: false
+  sizing:
+    method: atr_risk
+    risk_per_trade: 0.01
+    n_atr: 2.0
+
+pairs_kalman:
+  version: "1.0"
+  timeframe: "1Day"
+  coint_lookback_days: 252
+  coint_pvalue_max: 0.05
+  half_life_min_days: 5.0
+  half_life_max_days: 60.0
+  z_entry: 2.0
+  z_exit: 0.5
+  z_stop: 3.5
+  pair_discovery: false
+  rebalance: month_end
+
+llm_pead:
+  version: "1.0"
+  timeframe: "1Day"
+  holding_days: 40
+  top_quintile: 0.20
+  allow_short: false
+  score_weights:
+    guidance_direction: 0.40
+    tone: 0.30
+    revenue_vs_prior_guidance: 0.15
+    eps_vs_prior_guidance: 0.15
+
+lazy_prices:
+  version: "1.0"
+  timeframe: "1Day"
+  sections: ["item_1a", "item_7"]
+  top_quintile: 0.20
+  bottom_quintile: 0.20
+  allow_short: false
+  rebalance: month_end
+  max_filing_age_days: 400
+  trade_etfs: false
+
+# ML strategies & regime detector
+lgbm_ranker:
+  version: "1.0"
+  timeframe: "1Day"
+  registered_model_name: "lgbm_ranker"
+  target_horizon_days: 5
+  target_vol_window: 20
+  purge_days: 5
+  embargo_days: 5
+  top_n: 10
+  rebalance: week_end
+  trade_etfs: false
+
+seq_triple_barrier:
+  version: "1.0"
+  timeframe: "1Day"
+  registered_model_name: "seq_triple_barrier"
+  seq_len: 60
+  n_features: 30
+  symbol_embedding_dim: 8
+  pt_mult: 2.0
+  sl_mult: 1.0
+  max_holding_days: 10
+  default_edge_threshold: 0.10
+  trade_etfs: false
+
+hmm_regime:
+  version: "1.0"
+  timeframe: "1Day"
+  registered_model_name: "hmm_regime"
+  benchmark_symbol: "SPY"
+  vol_window: 20
+  breadth_sma: 50
+  candidate_states: [3, 4]
+  shrinkage: 0.5
+  min_mult: 0.5
+  max_mult: 1.5
+
+# Meta-labelling secondary classifier & bet sizing
+meta_labeller:
+  version: "1.0"
+  registered_model_name: "meta_labeller"
+  pt_mult: 2.0
+  sl_mult: 1.0
+  max_holding_days: 10
+  vol_ewm_span: 20
+  n_splits: 5
+  embargo_days: 5
+  p_min: 0.55
+  bet_step: 0.1
+  cal_fraction: 0.20

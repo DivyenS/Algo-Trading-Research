@@ -1,0 +1,110 @@
+# Initial core trading universe
+# Expandable to S&P 500 constituents later for cross-sectional strategies.
+
+sector_etfs:
+  Technology: XLK
+  Communication: XLC
+  Consumer Discretionary: XLY
+  Consumer Staples: XLP
+  Financials: XLF
+  Health Care: XLV
+  Energy: XLE
+  Industrials: XLI
+  Materials: XLB
+  Utilities: XLU
+  Real Estate: XLRE
+
+sectors:
+  Technology:
+    - AAPL
+    - MSFT
+    - NVDA
+    - ORCL
+    - ADBE
+    - CRM
+    - INTC
+    - AMD
+  Communication:
+    - GOOGL
+    - META
+    - NFLX
+    - DIS
+    - T
+    - VZ
+  Consumer Discretionary:
+    - AMZN
+    - TSLA
+    - HD
+    - LOW
+    - MCD
+    - NKE
+  Consumer Staples:
+    - PG
+    - KO
+    - PEP
+    - WMT
+    - COST
+  Financials:
+    - JPM
+    - BAC
+    - GS
+    - MS
+    - V
+    - MA
+  Health Care:
+    - JNJ
+    - UNH
+    - PFE
+    - MRK
+    - ABBV
+    - LLY
+  Energy:
+    - XOM
+    - CVX
+    - COP
+  Industrials:
+    - CAT
+    - BA
+    - GE
+    - HON
+    - UPS
+    - FDX
+  Materials:
+    - LIN
+    - APD
+  Utilities:
+    - NEE
+    - DUK
+    - SO
+  Real Estate:
+    - AMT
+    - PLD
+
+# ETFs: data and features; tradeable by strategies 1-4 only
+etfs:
+  - SPY
+  - QQQ
+  - IWM
+  - XLK
+  - XLF
+  - XLV
+  - XLE
+  - XLP
+  - XLY
+  - XLI
+  - XLB
+  - XLU
+  - XLRE
+  - XLC
+
+# Pair candidates for pairs_kalman (still requires Engle-Granger cointegration test)
+pair_candidates:
+  - [KO, PEP]
+  - [XOM, CVX]
+  - [V, MA]
+  - [HD, LOW]
+  - [JPM, BAC]
+  - [DUK, SO]
+  - [UPS, FDX]
+  - [MRK, PFE]
+  - [GS, MS]

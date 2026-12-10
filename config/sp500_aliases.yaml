@@ -1,0 +1,135 @@
+# Documented S&P 500 ticker rename & reused-ticker disambiguation map.
+#
+# Rules:
+# 1. `canonical_renames`: Verified 1:1 same-company ticker renames where Alpaca Market Data
+#    already stores the continuous historical bar series under the canonical symbol (verified
+#    price continuity across the rename cutover date). Historical membership entries under
+#    `old_symbol` are mapped to `canonical_symbol` so no history is lost and no fake rename
+#    turnover is incurred.
+# 2. `stitched_renames`: Verified 1:1 same-company renames where Alpaca split the raw bar
+#    series across the old symbol (< cutover_date) and canonical symbol (>= cutover_date) with
+#    verified continuous prices across the cutover. Ingestion fetches `old_symbol` bars &
+#    corporate actions strictly < cutover_date and upserts them under `canonical_symbol`.
+# 3. `reused_tickers`: Tickers where two unrelated companies used the same symbol at different
+#    times. `pre_entity_symbol` (optional) remaps historical membership <= `entity_end` to a
+#    separate entity ID so pre/post entities can NEVER be merged; `drop_bars_after` /
+#    `drop_bars_before` prevent unrelated company bars from entering `bars_daily`.
+# 4. Spin-offs / complex mergers (e.g. UTX -> RTX+CARR+OTIS, DLPH -> APTV+DLPH, LB -> BBWI+VSCO)
+#    are intentionally NOT stitched without cost-basis spin-off ratios; they remain separate
+#    entities with documented partial-history coverage.
+
+canonical_renames:
+  FI: FISV        # Fiserv: FISV -> FI (2023-06-08) -> FISV (2025-11-11), CIK 0000798354
+  FB: META        # Meta Platforms (2022-06-09), CIK 0001326801
+  ANTM: ELV       # Elevance Health (2022-06-28), CIK 0001156039
+  ABC: COR        # Cencora (2023-08-30), CIK 0001140859
+  BLL: BALL       # Ball Corp (2022-05-10), CIK 0000009389
+  WLTW: WTW       # Willis Towers Watson (2022-01-10), CIK 0001140536
+  RE: EG          # Everest Group (2023-07-10), CIK 0001095073
+  PKI: RVTY       # Revvity (2023-05-16), CIK 0000031791
+  FLT: CPAY       # Corpay (2024-03-25), CIK 0001175454
+  SYMC: GEN       # Symantec -> NortonLifeLock -> Gen Digital, CIK 0000849399
+  NLOK: GEN       # NortonLifeLock -> Gen Digital (2022-11-08), CIK 0000849399
+  CTL: LUMN       # CenturyLink -> Lumen Technologies (2020-09-18), CIK 0000018926
+  TMK: GL         # Torchmark -> Globe Life (2019-08-09), CIK 0000320335
+  JEC: J          # Jacobs Engineering -> Jacobs Solutions (2019-12-10), CIK 0000052988
+  BBT: TFC        # BB&T -> Truist Financial (2019-12-09), CIK 0000092230
+  HRS: LHX        # Harris -> L3Harris Technologies (2019-06-29), CIK 0000202058
+  KORS: CPRI      # Michael Kors -> Capri Holdings (2019-01-02), CIK 0001530721
+  CCE: CCEP       # Coca-Cola Enterprises -> Coca-Cola Europacific (2016-05-31)
+  BHGE: BKR       # Baker Hughes GE -> Baker Hughes (2019-10-18), CIK 0001701605
+  MMC: MRSH       # Marsh & McLennan (2026-01-14), CIK 0000062709
+  BK: BNY         # Bank of New York Mellon (2026-05-21), CIK 0001390777
+  SATS: ECHO      # EchoStar (2026-06-24), CIK 0001415404
+  SQ: XYZ         # Block Inc. (2025-01-21), CIK 0001512673
+  PSKY: SKYD      # Paramount Skydance (2026-10-06), CIK 0002041610
+  PEAK: DOC       # Healthpeak Properties (2024-03-04), CIK 0000765880
+  HCP: DOC        # HCP -> Healthpeak Properties (2019-11-05 -> 2024-03-04), CIK 0000765880
+
+stitched_renames:
+  - old_symbol: TSO
+    canonical_symbol: ANDV
+    cutover_date: "2017-08-01"
+    note: "Tesoro Corp -> Andeavor (CIK 0000050104); Alpaca split TSO (..2017-07-31) and ANDV (2017-08-01..)"
+  - old_symbol: CDAY
+    canonical_symbol: DAY
+    cutover_date: "2024-02-01"
+    note: "Ceridian HCM -> Dayforce (CIK 0001725057); Alpaca split CDAY (..2024-01-31) and DAY (2024-02-01..)"
+  - old_symbol: MYL
+    canonical_symbol: VTRS
+    cutover_date: "2020-11-17"
+    note: "Mylan -> Viatris (CIK 0001792044); Alpaca split MYL (..2020-11-16) and VTRS (2020-11-17..)"
+  - old_symbol: DISCA
+    canonical_symbol: WBD
+    cutover_date: "2022-04-11"
+    note: "Discovery Inc -> Warner Bros Discovery (CIK 0001437107); Alpaca split DISCA (..2022-04-08) and WBD (2022-04-11..)"
+  - old_symbol: COG
+    canonical_symbol: CTRA
+    cutover_date: "2021-10-04"
+    note: "Cabot Oil & Gas -> Coterra Energy (CIK 0000858470); pre-2021-10-04 Alpaca CTRA was unrelated Contura Energy"
+  - old_symbol: CBS
+    canonical_symbol: VIAC
+    cutover_date: "2019-12-05"
+    note: "CBS Corp -> ViacomCBS (CIK 0000813828); Alpaca split CBS (..2019-12-04) and VIAC (2019-12-05..2022-02-16)"
+
+reused_tickers:
+  SNDK:
+    entity_end: "2016-05-12"
+    pre_entity_symbol: "SNDK_2016"
+    new_entity_start: "2025-02-13"
+    note: "Original SanDisk Corp (CIK 0001000180, acquired by WDC 2016-05-12, zero Alpaca bars) is a DIFFERENT company from the 2025 Sandisk spinoff (CIK 0002023554, bars from 2025-02-13)."
+  STI:
+    entity_end: "2019-12-09"
+    drop_bars_after: "2019-12-09"
+    note: "SunTrust Banks (merged into TFC 2019-12-09); Alpaca bars >= 2022-05-02 belong to unrelated Solidion Technology."
+  TE:
+    entity_end: "2016-07-01"
+    drop_bars_after: "2016-07-01"
+    note: "TECO Energy (acquired by Emera 2016-07-01); Alpaca bars >= 2020-01-10 belong to unrelated T1 Energy."
+  SE:
+    entity_end: "2017-02-27"
+    drop_bars_after: "2017-02-27"
+    note: "Spectra Energy (acquired by Enbridge 2017-02-27); Alpaca bars >= 2017-10-20 belong to unrelated Sea Limited."
+  MON:
+    entity_end: "2018-06-07"
+    drop_bars_after: "2018-06-07"
+    note: "Monsanto (acquired by Bayer 2018-06-07); later Alpaca bars belong to unrelated Monument Circle SPAC."
+  PX:
+    entity_end: "2018-10-31"
+    drop_bars_after: "2018-10-31"
+    note: "Praxair (merged into Linde LIN 2018-10-31); later Alpaca bars belong to unrelated P10 Inc."
+  XL:
+    entity_end: "2018-09-12"
+    drop_bars_after: "2018-09-12"
+    note: "XL Group (acquired by AXA 2018-09-12); later Alpaca bars belong to unrelated XL Fleet."
+  PCL:
+    entity_end: "2016-02-19"
+    drop_bars_after: "2016-02-19"
+    note: "Plum Creek Timber (acquired by WY 2016-02-19); later Alpaca bars belong to unrelated entity."
+  POM:
+    entity_end: "2016-03-23"
+    drop_bars_after: "2016-03-23"
+    note: "Pepco Holdings (acquired by EXC 2016-03-23); later Alpaca bars belong to unrelated entity."
+  ADT:
+    entity_end: "2016-05-02"
+    drop_bars_after: "2016-05-02"
+    note: "Original ADT Corp (taken private by Apollo 2016-05-02); post-2018 ADT Inc is a separate re-IPO."
+  LLL:
+    entity_end: "2019-06-29"
+    drop_bars_after: "2019-06-29"
+    note: "L3 Technologies (merged into LHX 2019-06-29); later Alpaca bars belong to unrelated entity."
+  EMC:
+    entity_end: "2016-09-07"
+    drop_bars_after: "2016-09-07"
+    note: "EMC Corp (acquired by Dell 2016-09-07); later Alpaca bars belong to unrelated entity."
+  LB:
+    entity_end: "2021-08-03"
+    drop_bars_after: "2021-08-03"
+    note: "L Brands (spun off VSCO and renamed BBWI 2021-08-03); post-2024 LB is unrelated LandBridge Co."
+  PARA:
+    entity_end: "2025-08-07"
+    drop_bars_before: "2099-01-01"
+    note: "Alpaca PARA bars (~$3-$10) do not match Paramount Global (~$30 in Feb 2022, ~$11.64 in Aug 2025); excluded to avoid unrelated entity contamination."
+  CTRA:
+    drop_bars_before: "2021-10-04"
+    note: "Pre-2021-10-04 Alpaca CTRA bars belong to unrelated Contura Energy; Cabot Oil & Gas history is stitched from COG."

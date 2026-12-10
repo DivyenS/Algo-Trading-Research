@@ -1,0 +1,357 @@
+# Free documented SEC EDGAR 4-digit SIC -> GICS-like 11-sector map.
+#
+# Sector names match `config/universe.yaml` exactly so sector ETF relative-return features
+# and the 30% sector exposure cap (`RiskLayer`) share one unified taxonomy.
+# Any ticker whose CIK or SIC cannot be resolved maps to `Unknown` (still subject to the
+# 30% sector cap).
+#
+# Evaluation order:
+#   1. `exact_sic` overrides (4-digit integer SIC)
+#   2. `ranges` (inclusive `[start, end]` 4-digit SIC intervals, checked in order)
+#   3. Fallback -> `default_sector` ("Unknown")
+
+default_sector: Unknown
+
+sector_etfs:
+  Technology: XLK
+  Communication: XLC
+  Consumer Discretionary: XLY
+  Consumer Staples: XLP
+  Financials: XLF
+  Health Care: XLV
+  Energy: XLE
+  Industrials: XLI
+  Materials: XLB
+  Utilities: XLU
+  Real Estate: XLRE
+
+# Exact 4-digit SEC SIC overrides where narrow industries map better than 2-digit divisions
+exact_sic:
+  # Technology (Software, Semiconductors, Hardware, IT Services)
+  3570: Technology  # Computer & Office Equipment
+  3571: Technology  # Electronic Computers (AAPL)
+  3572: Technology  # Computer Storage Devices
+  3575: Technology  # Computer Terminals
+  3576: Technology  # Computer Communications Equipment (CSCO, ANET)
+  3577: Technology  # Computer Peripheral Equipment
+  3578: Technology  # Calculating & Accounting Machines
+  3579: Technology  # Office Machines
+  3661: Technology  # Telephone & Telegraph Apparatus
+  3663: Technology  # Radio & TV Broadcasting & Communications Equipment (QCOM, MSI)
+  3669: Technology  # Communications Equipment NEC
+  3670: Technology  # Electronic Components & Accessories
+  3672: Technology  # Printed Circuit Boards
+  3674: Technology  # Semiconductors & Related Devices (NVDA, INTC, AMD, AVGO, TXN, MU)
+  3677: Technology  # Electronic Coils, Transformers
+  3678: Technology  # Electronic Connectors (APH, TEL)
+  3679: Technology  # Electronic Components NEC
+  3823: Technology  # Industrial Instruments for Measurement
+  3825: Technology  # Instruments for Measuring Electricity (KEYS, TER)
+  3827: Technology  # Optical Instruments & Lenses (KLAC)
+  5045: Technology  # Wholesale Computers & Peripheral Equipment (CDW, SMCI)
+  7370: Communication  # Services-Computer Programming, Data Processing (META, GOOGL, NFLX often 7370/7374/7841)
+  7371: Technology  # Computer Programming Services (ACN, CTSH, EPAM, IT)
+  7372: Technology  # Prepackaged Software (MSFT, ORCL, ADBE, CRM, INTU, NOW, SNPS, CDNS, CRWD, PLTR)
+  7373: Technology  # Computer Integrated Systems Design (IBM, LDOS)
+  7374: Technology  # Computer Processing & Data Preparation (ADP, FISV, FIS, GPN, PAYX, FI)
+  8742: Industrials  # Management Consulting Services
+
+  # Health Care (Pharma, Biotech, MedTech, Managed Care, Life Sciences)
+  2833: Health Care  # Medicinal Chemicals & Botanical Products
+  2834: Health Care  # Pharmaceutical Preparations (JNJ, PFE, MRK, ABBV, LLY, BMY, ZTS)
+  2835: Health Care  # In Vitro & In Vivo Diagnostic Substances (IDXX, LH, DGX)
+  2836: Health Care  # Biological Products (AMGN, GILD, REGN, VRTX, BIIB, MRNA)
+  3826: Health Care  # Laboratory Analytical Instruments (TMO, DHR, A, WAT, MTD, BIO)
+  3841: Health Care  # Surgical & Medical Instruments (BDX, BAX, SYK, BSX, ISRG, EW, DXCM)
+  3842: Health Care  # Orthopedic, Prosthetic & Surgical Appliances (ZBH, STE, SOLV)
+  3843: Health Care  # Dental Equipment & Supplies (ALGN, XRAY)
+  3844: Health Care  # X-Ray Apparatus & Tubes
+  3845: Health Care  # Electromedical & Electrotherapeutic Apparatus (MDT, ABT, GEHC, HOLX, PODD)
+  3851: Health Care  # Ophthalmic Goods (COO)
+  5047: Health Care  # Medical, Dental & Hospital Equipment Wholesale (HSIC)
+  5122: Health Care  # Drugs, Drug Proprietaries Wholesale (MCK, CAH, COR)
+  5912: Health Care  # Drug Stores & Proprietary Stores (CVS, WBA)
+  6324: Health Care  # Hospital & Medical Service Plans (UNH, ELV, CI, HUM, CNC, MOH)
+  8000: Health Care  # Health Services
+  8011: Health Care  # Offices & Clinics of Doctors of Medicine
+  8050: Health Care  # Nursing & Personal Care Facilities
+  8051: Health Care  # Skilled Nursing Care Facilities
+  8060: Health Care  # Hospitals
+  8062: Health Care  # General Medical & Surgical Hospitals (HCA, UHS, THC)
+  8071: Health Care  # Medical Laboratories (LH, DGX)
+  8082: Health Care  # Home Health Care Services
+  8090: Health Care  # Misc Health & Allied Services (DVA)
+  8093: Health Care  # Specialty Outpatient Facilities
+  8731: Health Care  # Commercial Physical & Biological Research (IQV, CRL)
+
+  # Communication Services (Telecom, Media, Entertainment, Interactive Media)
+  4812: Communication  # Radiotelephone Communications (TMUS)
+  4813: Communication  # Telephone Communications (T, VZ, LUMN)
+  4822: Communication  # Telegraph & Other Message Communications
+  4832: Communication  # Radio Broadcasting Stations
+  4833: Communication  # Television Broadcasting Stations (FOX, FOXA, NXST, PARA, WBD)
+  4841: Communication  # Cable & Other Pay Television Services (CMCSA, CHTR, DISH, ECHO)
+  4899: Communication  # Communications Services NEC (DIS, NWSA, NWS)
+  7310: Communication  # Advertising (OMC, IPG)
+  7311: Communication  # Advertising Agencies
+  7812: Communication  # Motion Picture & Video Tape Production
+  7819: Communication  # Allied Motion Picture Production
+  7822: Communication  # Motion Picture & Video Tape Distribution
+  7830: Communication  # Motion Picture Theaters
+  7841: Communication  # Video Tape Rental / Streaming (NFLX)
+  7900: Communication  # Amusement & Recreation Services (LYV)
+  7948: Communication  # Racing & Sports (TKO)
+
+  # Financials (Banks, Insurance, Asset Managers, Exchanges, Payment Networks)
+  6021: Financials  # National Commercial Banks (JPM, BAC, WFC, C, USB, PNC, TFC)
+  6022: Financials  # State Commercial Banks (FITB, MTB, HBAN, RF, CFG, KEY, BNY, STT, NTRS)
+  6029: Financials  # Commercial Banks NEC
+  6035: Financials  # Savings Institution, Federally Chartered
+  6036: Financials  # Savings Institutions
+  6099: Financials  # Functions Related to Depository Banking (V, MA, PYPL, XYZ)
+  6141: Financials  # Personal Credit Institutions (AXP, COF, SYF, DFS)
+  6153: Financials  # Short-Term Business Credit Institutions
+  6159: Financials  # Federal-Sponsored Credit Agencies
+  6162: Financials  # Mortgage Bankers & Loan Correspondents (RKT)
+  6163: Financials  # Loan Brokers
+  6172: Financials  # Finance Lessors
+  6199: Financials  # Finance Services
+  6200: Financials  # Security & Commodity Brokers, Dealers, Exchanges (CME, ICE, NDAQ, CBOE, MKTX)
+  6211: Financials  # Security Brokers, Dealers & Flotation Companies (GS, MS, SCHW, RJF, IBKR, HOOD)
+  6221: Financials  # Commodity Contracts Brokers & Dealers
+  6282: Financials  # Investment Advice (BLK, BX, KKR, APO, TROW, BEN, IVZ, AMP, MSCI, SPGI, MCO, FDS)
+  6311: Financials  # Life Insurance (MET, PRU, AFL, PFG, GL, LNC)
+  6321: Financials  # Accident & Health Insurance
+  6331: Financials  # Fire, Marine & Casualty Insurance (BRK.B, PGR, CB, TRV, ALL, HIG, ACGL, WRB, CINF, EG, L)
+  6351: Financials  # Surety Insurance
+  6361: Financials  # Title Insurance
+  6399: Financials  # Insurance Carriers NEC
+  6411: Financials  # Insurance Agents, Brokers & Service (MRSH, AON, AJG, BRO, WTW, ERIE)
+  7389: Financials  # Business Services NEC (V, MA, FLT/CPAY, BR often 7389)
+
+  # Real Estate (REITs, Real Estate Services)
+  6500: Real Estate  # Real Estate
+  6510: Real Estate  # Real Estate Operators & Lessors
+  6512: Real Estate  # Operators of Nonresidential Buildings
+  6513: Real Estate  # Operators of Apartment Buildings
+  6519: Real Estate  # Lessors of Real Property
+  6531: Real Estate  # Real Estate Agents & Managers (CBRE, CSGP)
+  6532: Real Estate  # Real Estate Dealers
+  6552: Real Estate  # Land Subdividers & Developers
+  6798: Real Estate  # Real Estate Investment Trusts (AMT, PLD, EQIX, CCI, PSA, O, SPG, WELL, DLR, VICI, AVB, EQR, etc.)
+
+  # Energy (Oil, Gas, Coal, Refining, Oilfield Services, Pipelines)
+  1220: Energy  # Bituminous Coal & Lignite Mining
+  1221: Energy  # Bituminous Coal Surface Mining
+  1311: Energy  # Crude Petroleum & Natural Gas (XOM, CVX, COP, EOG, FANG, OXY, DVN, EQT, CTRA, APA, HES)
+  1381: Energy  # Drilling Oil & Gas Wells
+  1382: Energy  # Oil & Gas Field Exploration Services
+  1389: Energy  # Oil & Gas Field Services NEC (SLB, HAL, BKR)
+  2911: Energy  # Petroleum Refining (MPC, VLO, PSX, ANDV)
+  3533: Energy  # Oil & Gas Field Machinery & Equipment (NOV, FTI)
+  4610: Energy  # Pipe Lines (No Natural Gas)
+  4922: Energy  # Natural Gas Transmission (KMI, WMB, OKE, TRGP)
+
+  # Utilities (Electric, Gas, Water)
+  4911: Utilities  # Electric Services (NEE, SO, DUK, AEP, EXC, XEL, ED, EIX, ETR, FE, PPL, PEG, ES, AEE, EVRG, LNT, PNW)
+  4923: Utilities  # Natural Gas Transmission & Distribution (ATO, NI)
+  4924: Utilities  # Natural Gas Distribution
+  4931: Utilities  # Electric & Other Services Combined (D, SRE, WEC, DTE, CMS, PCG, CNP, PEG, AES)
+  4932: Utilities  # Gas & Other Services Combined
+  4941: Utilities  # Water Supply (AWK)
+  4991: Utilities  # Cogeneration Services (CEG, VST, NRG)
+
+  # Consumer Staples (Food, Beverage, Household Products, Tobacco, Groceries, Warehouse Clubs)
+  2000: Consumer Staples  # Food & Kindred Products
+  2011: Consumer Staples  # Meat Packing Plants (TSN)
+  2013: Consumer Staples  # Sausages & Other Prepared Meat (HRL)
+  2015: Consumer Staples  # Poultry Slaughtering & Processing
+  2020: Consumer Staples  # Dairy Products
+  2030: Consumer Staples  # Canned, Frozen & Preserved Fruit, Veg & Food (KHC, CPB, CAG, SJM, LW)
+  2033: Consumer Staples  # Canned Fruits, Veg, Preserves
+  2040: Consumer Staples  # Grain Mill Products (GIS, K, BG, ADM)
+  2052: Consumer Staples  # Cookies & Crackers (MDLZ)
+  2060: Consumer Staples  # Sugar & Confectionery Products (HSY)
+  2070: Consumer Staples  # Fats & Oils
+  2080: Consumer Staples  # Beverages (KO, PEP, KDP, MNST, STZ, TAP, BF.B)
+  2082: Consumer Staples  # Malt Beverages
+  2085: Consumer Staples  # Distilled & Blended Liquors
+  2086: Consumer Staples  # Bottled & Canned Soft Drinks
+  2090: Consumer Staples  # Misc Food Preparations (MKC)
+  2111: Consumer Staples  # Cigarettes (PM, MO)
+  2670: Consumer Staples  # Converted Paper & Paperboard Products (KMB)
+  2840: Consumer Staples  # Soap, Detergents, Cleaning Preparations, Cosmetics (PG, CL, CHD, CLX, EL, KVUE)
+  2842: Consumer Staples  # Specialty Cleaning, Polishing & Sanitation
+  2844: Consumer Staples  # Perfumes, Cosmetics & Other Toilet Preparations
+  5140: Consumer Staples  # Groceries & Related Products Wholesale (SYY)
+  5141: Consumer Staples  # Groceries, General Line Wholesale
+  5331: Consumer Staples  # Variety Stores (WMT, COST, TGT, DG, DLTR)
+  5411: Consumer Staples  # Grocery Stores (KR)
+
+  # Consumer Discretionary (Retail, Autos, Homebuilders, Restaurants, Hotels, Apparel, Cruise/Gaming)
+  1531: Consumer Discretionary  # Operative Builders (DHI, LEN, PHM, NVR)
+  2300: Consumer Discretionary  # Apparel & Other Finished Products (RL, PVH, TPR, VFC, UAA, LULU)
+  2320: Consumer Discretionary  # Men's & Boys' Furnishings
+  2330: Consumer Discretionary  # Women's & Misses' Outerwear
+  2510: Consumer Discretionary  # Household Furniture
+  2511: Consumer Discretionary  # Wood Household Furniture
+  3021: Consumer Discretionary  # Rubber & Plastics Footwear (NKE, DECK)
+  3100: Consumer Discretionary  # Leather & Leather Products (TPR)
+  3630: Consumer Discretionary  # Household Appliances (WHR, SN)
+  3634: Consumer Discretionary  # Electric Housewares & Fans
+  3711: Consumer Discretionary  # Motor Vehicles & Passenger Car Bodies (TSLA, GM, F)
+  3714: Consumer Discretionary  # Motor Vehicle Parts & Accessories (APTV, BWA, LKQ)
+  3751: Consumer Discretionary  # Motorcycles, Bicycles & Parts (HOG)
+  3944: Consumer Discretionary  # Games, Toys & Children's Vehicles (HAS, MAT)
+  4400: Consumer Discretionary  # Water Transportation (CCL, RCL, NCLH)
+  5200: Consumer Discretionary  # Building Materials, Hardware, Garden Supply
+  5211: Consumer Discretionary  # Lumber & Other Building Materials Dealers (HD, LOW, TSCO)
+  5311: Consumer Discretionary  # Department Stores (M, KSS, JWN)
+  5500: Consumer Discretionary  # Auto Dealers & Gasoline Stations (AZO, ORLY, AAP, KMX, CVNA, GPC)
+  5531: Consumer Discretionary  # Auto & Home Supply Stores
+  5600: Consumer Discretionary  # Apparel & Accessory Stores (TJX, ROST, LULU, GPS, BBWI, ULTA)
+  5651: Consumer Discretionary  # Family Clothing Stores
+  5700: Consumer Discretionary  # Home Furniture, Furnishings & Equipment Stores (WSM, BBY)
+  5731: Consumer Discretionary  # Radio, TV & Consumer Electronics Stores (BBY)
+  5810: Consumer Discretionary  # Eating & Drinking Places (MCD, SBUX, CMG, YUM, DRI, DPZ)
+  5812: Consumer Discretionary  # Eating Places
+  5940: Consumer Discretionary  # Misc Shopping Goods Stores (ULTA, POOL, TSCO)
+  5944: Consumer Discretionary  # Jewelry Stores (TIF, SIG)
+  5961: Consumer Discretionary  # Catalog & Mail-Order Houses (AMZN, EBAY, ETSY, ABNB, BKNG, EXPE)
+  5990: Consumer Discretionary  # Retail Stores NEC (ULTA)
+  7011: Consumer Discretionary  # Hotels & Motels (MAR, HLT, H, WYNN, LVS, MGM, CZR, HST)
+  7990: Consumer Discretionary  # Misc Amusement & Recreation (LVS, WYNN, MGM, CZR, RCL, CCL, NCLH)
+
+  # Materials (Chemicals, Metals & Mining, Containers & Packaging, Construction Materials)
+  1000: Materials  # Metal Mining (NEM, FCX)
+  1040: Materials  # Gold & Silver Ores (NEM)
+  1090: Materials  # Misc Metal Ores
+  1400: Materials  # Mining & Quarrying of Nonmetallic Minerals (VMC, MLM)
+  2400: Materials  # Lumber & Wood Products (WY)
+  2600: Materials  # Paper & Allied Products
+  2621: Materials  # Paper Mills (IP)
+  2631: Materials  # Paperboard Mills (PKG, WRK, SW)
+  2650: Materials  # Paperboard Containers & Boxes (AMCR, SEE)
+  2800: Materials  # Chemicals & Allied Products (LIN, APD, SHW, ECL, DD, DOW, LYB, PPG, ALB, CE, EMN, FMC, IFF, CTVA, CF, MOS)
+  2810: Materials  # Industrial Inorganic Chemicals (LIN, APD, ALB)
+  2820: Materials  # Plastic Materials, Synthetic Resins (DD, DOW, LYB, EMN, CE)
+  2821: Materials  # Plastic Materials & Synthetic Resins
+  2851: Materials  # Paints, Varnishes, Lacquers (SHW, PPG)
+  2860: Materials  # Industrial Organic Chemicals (IFF, LYB)
+  2870: Materials  # Agricultural Chemicals (CTVA, CF, MOS, FMC)
+  2890: Materials  # Misc Chemical Products (ECL)
+  3241: Materials  # Cement, Hydraulic (CRH)
+  3270: Materials  # Concrete, Gypsum & Plaster Products
+  3272: Materials  # Concrete Products
+  3312: Materials  # Steel Works, Blast Furnaces (NUE, STLD)
+  3330: Materials  # Primary Smelting & Refining of Nonferrous Metals
+  3334: Materials  # Primary Production of Aluminum
+  3350: Materials  # Rolling Drawing & Extruding of Nonferrous Metals
+  3411: Materials  # Metal Cans (BALL)
+
+  # Industrials (Aerospace & Defense, Machinery, Electrical Equipment, Railroads, Airlines, Logistics, Building Products)
+  1600: Industrials  # Heavy Construction (PWR, J, EME, FIX)
+  1623: Industrials  # Water, Sewer, Pipeline, Comm & Power Line Construction (PWR)
+  1700: Industrials  # Construction - Special Trade Contractors (EME, FIX)
+  1731: Industrials  # Electrical Work
+  3440: Industrials  # Fabricated Structural Metal Products (CARR, TT, LII, MAS, BLDR, ALLE, AOS)
+  3490: Industrials  # Misc Fabricated Metal Products (PH, DOV, IEX, ITW, SWK, SNA, PNR, IR)
+  3510: Industrials  # Engines & Turbines (GE, GEV, CMI)
+  3523: Industrials  # Farm Machinery & Equipment (DE)
+  3531: Industrials  # Construction Machinery & Equipment (CAT, URI)
+  3537: Industrials  # Industrial Trucks, Tractors
+  3540: Industrials  # Metalworking Machinery & Equipment (SWK)
+  3550: Industrials  # Special Industry Machinery
+  3560: Industrials  # General Industrial Machinery & Equipment (PH, DOV, IR, XYL, IEX, NDSN)
+  3561: Industrials  # Pumps & Pumping Equipment
+  3585: Industrials  # Air-Conditioning & Warm Air Heating Equipment (CARR, TT, LII, JCI)
+  3600: Industrials  # Electronic & Other Electrical Equipment (ETN, EMR, ROK, HUBB, AME, HON, MMM, GEV, VRT)
+  3612: Industrials  # Power, Distribution & Specialty Transformers (ETN, HUBB)
+  3613: Industrials  # Switchgear & Switchboard Apparatus (ETN)
+  3620: Industrials  # Electrical Industrial Apparatus (ROK, EMR)
+  3621: Industrials  # Motors & Generators (GNRC, GEV)
+  3640: Industrials  # Electric Lighting & Wiring Equipment (HUBB)
+  3690: Industrials  # Misc Electrical Machinery (GNRC, ENPH)
+  3720: Industrials  # Aircraft & Parts (BA, RTX, LMT, NOC, GD, LHX, TDG, HWM, TXT, AXON)
+  3721: Industrials  # Aircraft (BA, LMT)
+  3724: Industrials  # Aircraft Engines & Engine Parts (GE, RTX, HWM, TDG)
+  3728: Industrials  # Aircraft Parts & Auxiliary Equipment (TDG, HWM)
+  3730: Industrials  # Ship & Boat Building (HII, GD)
+  3743: Industrials  # Railroad Equipment (WAB)
+  3760: Industrials  # Guided Missiles & Space Vehicles (LMT, NOC, RTX)
+  3812: Industrials  # Search, Detection, Navigation, Guidance Systems (RTX, LHX, NOC, HON, GRMN, TDY)
+  4011: Industrials  # Railroads, Line-Haul Operating (UNP, CSX, NSC)
+  4210: Industrials  # Trucking & Courier Services (UPS, FDX, JBHT, ODFL, CHRW)
+  4213: Industrials  # Trucking (Except Local) (JBHT, ODFL)
+  4512: Industrials  # Air Transportation, Scheduled (DAL, UAL, LUV, AAL, ALK)
+  4513: Industrials  # Air Courier Services (FDX, UPS)
+  4731: Industrials  # Arrangement of Transportation of Freight & Cargo (EXPD, CHRW)
+  4953: Industrials  # Refuse Systems (WM, RSG, VLTO)
+  5000: Industrials  # Durable Goods Wholesale (GWW, FAST, FERG)
+  5063: Industrials  # Electrical Apparatus Wholesale
+  5072: Industrials  # Hardware Wholesale (FAST)
+  5080: Industrials  # Machinery, Equipment & Supplies Wholesale (GWW)
+  7200: Industrials  # Personal Services (CTAS, ROL)
+  7340: Industrials  # Services to Dwellings & Other Buildings (ROL)
+  7359: Industrials  # Equipment Rental & Leasing (URI)
+  7363: Industrials  # Help Supply Services (RHI)
+  7381: Industrials  # Detective, Guard & Armored Car Services
+  8711: Industrials  # Engineering Services (J, LDOS)
+  8741: Industrials  # Management Services
+
+  # Semiconductor equipment (SIC 3559 is predominantly AMAT, LRCX, ENTG in S&P 500)
+  3559: Technology
+
+# Broad 4-digit SEC SIC fallback ranges (inclusive)
+ranges:
+  - {start: 100, end: 999, sector: Consumer Staples}
+  - {start: 1000, end: 1099, sector: Materials}
+  - {start: 1200, end: 1399, sector: Energy}
+  - {start: 1400, end: 1499, sector: Materials}
+  - {start: 1500, end: 1799, sector: Industrials}
+  - {start: 2000, end: 2199, sector: Consumer Staples}
+  - {start: 2200, end: 2399, sector: Consumer Discretionary}
+  - {start: 2400, end: 2499, sector: Materials}
+  - {start: 2500, end: 2599, sector: Consumer Discretionary}
+  - {start: 2600, end: 2699, sector: Materials}
+  - {start: 2700, end: 2799, sector: Communication}
+  - {start: 2800, end: 2829, sector: Materials}
+  - {start: 2830, end: 2839, sector: Health Care}
+  - {start: 2840, end: 2849, sector: Consumer Staples}
+  - {start: 2850, end: 2899, sector: Materials}
+  - {start: 2900, end: 2999, sector: Energy}
+  - {start: 3000, end: 3199, sector: Consumer Discretionary}
+  - {start: 3200, end: 3399, sector: Materials}
+  - {start: 3400, end: 3569, sector: Industrials}
+  - {start: 3570, end: 3579, sector: Technology}
+  - {start: 3580, end: 3659, sector: Industrials}
+  - {start: 3660, end: 3679, sector: Technology}
+  - {start: 3680, end: 3699, sector: Industrials}
+  - {start: 3710, end: 3719, sector: Consumer Discretionary}
+  - {start: 3720, end: 3799, sector: Industrials}
+  - {start: 3810, end: 3829, sector: Technology}
+  - {start: 3840, end: 3859, sector: Health Care}
+  - {start: 3860, end: 3999, sector: Consumer Discretionary}
+  - {start: 4000, end: 4799, sector: Industrials}
+  - {start: 4800, end: 4899, sector: Communication}
+  - {start: 4900, end: 4949, sector: Utilities}
+  - {start: 4950, end: 4969, sector: Industrials}
+  - {start: 4990, end: 4999, sector: Utilities}
+  - {start: 5000, end: 5099, sector: Industrials}
+  - {start: 5100, end: 5199, sector: Consumer Staples}
+  - {start: 5200, end: 5399, sector: Consumer Discretionary}
+  - {start: 5400, end: 5499, sector: Consumer Staples}
+  - {start: 5500, end: 5999, sector: Consumer Discretionary}
+  - {start: 6000, end: 6499, sector: Financials}
+  - {start: 6500, end: 6599, sector: Real Estate}
+  - {start: 6700, end: 6797, sector: Financials}
+  - {start: 6798, end: 6798, sector: Real Estate}
+  - {start: 6799, end: 6799, sector: Financials}
+  - {start: 7000, end: 7299, sector: Consumer Discretionary}
+  - {start: 7310, end: 7319, sector: Communication}
+  - {start: 7320, end: 7369, sector: Industrials}
+  - {start: 7370, end: 7379, sector: Technology}
+  - {start: 7380, end: 7399, sector: Industrials}
+  - {start: 7500, end: 7999, sector: Consumer Discretionary}
+  - {start: 8000, end: 8099, sector: Health Care}
+  - {start: 8100, end: 8999, sector: Industrials}
